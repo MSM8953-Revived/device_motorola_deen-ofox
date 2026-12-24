@@ -1,8 +1,8 @@
 #
-# OrangeFox Recovery Project - Motorola Moto G5S Plus (sanders)
+# OrangeFox Recovery Project - Motorola One (deen)
 #
 
-FDEVICE="sanders"
+FDEVICE="deen"
 
 fox_get_target_device() {
   if echo "$BASH_SOURCE" | grep -q "/$FDEVICE/"; then
@@ -29,10 +29,10 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	export FOX_BUILD_TYPE="Unofficial"
 	export FOX_MAINTAINER_PATCH_VERSION="1"
 	export FOX_VARIANT="A12.1"
-	export OF_MAINTAINER="Sanders-Revived"
+	export OF_MAINTAINER="Deen"
 
-	# Display & UI Settings (1080x1920, 16:9)
-	export OF_SCREEN_H="1920"
+	# Display & UI Settings (19:9 OrangeFox coordinate space)
+	export OF_SCREEN_H="2280"
 	export OF_STATUS_H="72"
 	export OF_STATUS_INDENT_LEFT="48"
 	export OF_STATUS_INDENT_RIGHT="48"
@@ -44,16 +44,19 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	export OF_FL_PATH1="/sys/class/leds/led:torch_0"
 	export OF_FL_PATH2="/sys/class/leds/led:torch_1"
 
+	# A/B device (boot_a/boot_b, recovery inside boot)
+	export FOX_AB_DEVICE=1
+
 	# Vanilla Motorola Device (Non-MIUI)
 	export FOX_VANILLA_BUILD=1
 	export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
 	export OF_DISABLE_OTA_MENU=1
 
 	# Partitions
-	export FOX_RECOVERY_INSTALL_PARTITION="/dev/block/bootdevice/by-name/recovery"
+	export FOX_RECOVERY_INSTALL_PARTITION="/dev/block/bootdevice/by-name/boot"
 	export FOX_RECOVERY_BOOT_PARTITION="/dev/block/bootdevice/by-name/boot"
-	export FOX_RECOVERY_SYSTEM_PARTITION="/dev/block/mapper/system"
-	export FOX_RECOVERY_VENDOR_PARTITION="/dev/block/mapper/vendor"
+	export FOX_RECOVERY_SYSTEM_PARTITION="/dev/block/bootdevice/by-name/system"
+	export FOX_RECOVERY_VENDOR_PARTITION="/dev/block/bootdevice/by-name/vendor"
 	# Wipe /metadata alongside /data on Format Data
 	export OF_WIPE_METADATA_AFTER_DATAFORMAT=1
 
@@ -61,8 +64,9 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	export FOX_USE_DATA_RECOVERY_FOR_SETTINGS=1
 	export OF_QUICK_BACKUP_LIST="/boot;/data;/system;/vendor;"
 
-	# Size optimization for the 21MB recovery partition
-	export OF_USE_LZMA_COMPRESSION=1
+	# Size optimization for the recovery image
+	# Keep the recovery ramdisk gzip-compressed for AnyKernel compatibility.
+	export OF_USE_LZMA_COMPRESSION=0
 	export FOX_DRASTIC_SIZE_REDUCTION=1
 	export FOX_DELETE_AROMAFM=1
 	export FOX_DELETE_MAGISK_ADDON=1
