@@ -66,8 +66,6 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 
 	# Size optimization for the recovery image
 	# Keep the recovery ramdisk gzip-compressed for AnyKernel compatibility.
-	export OF_USE_LZMA_COMPRESSION=0
-	export FOX_DRASTIC_SIZE_REDUCTION=1
 	export FOX_DELETE_AROMAFM=1
 	export FOX_DELETE_MAGISK_ADDON=1
 	export FOX_DELETE_INITD_ADDON=1
