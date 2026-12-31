@@ -73,6 +73,8 @@ TARGET_COPY_OUT_VENDOR := vendor
 TARGET_BOARD_PLATFORM := msm8953
 
 # Recovery
+# Compress the recovery ramdisk with the kernel-supported LZ4 legacy format.
+BOARD_RAMDISK_USE_LZ4 := true
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
