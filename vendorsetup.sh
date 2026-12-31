@@ -65,7 +65,8 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	export OF_QUICK_BACKUP_LIST="/boot;/data;/system;/vendor;"
 
 	# Size optimization for the recovery image
-	# Keep the recovery ramdisk gzip-compressed for AnyKernel compatibility.
+	# Use LZ4 for faster recovery ramdisk decompression; kernel and AnyKernel support it.
+	export OF_USE_LZ4_COMPRESSION=1
 	export FOX_DELETE_AROMAFM=1
 	export FOX_DELETE_MAGISK_ADDON=1
 	export FOX_DELETE_INITD_ADDON=1
